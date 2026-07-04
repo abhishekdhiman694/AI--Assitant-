@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PharmaCare AI | Premium Smart Pharmacy & Voice Assistant</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="PharmaCare AI is a next-generation pharmacy platform with integrated voice assistant, direct text-to-speech feedback, and automated prescription matching.">
+  <meta name="keywords" content="pharmacy AI, voice chatbot, medical e-commerce, prescriptions assistant, medical inventory">
+  <meta name="author" content="PharmaCare AI Team">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky Header Navigation -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#" class="logo-wrapper">
+        <span class="logo-icon">🩺</span>
+        <span class="logo-text">PharmaCare AI</span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#catalog" class="nav-link active">Medications</a>
+        <a href="#database" class="nav-link">AI Knowledgebase</a>
+        <a href="#contact" class="nav-link">Hours & Info</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="cart-toggle-btn" class="btn btn-secondary cart-btn" aria-label="Open Shopping Cart">
+          <span>🛒</span>
+          <span class="cart-btn-label">Cart</span>
+          <span id="cart-count-badge" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Header Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="grid hero-grid grid-2">
+          <div class="hero-content">
+            <div class="badge-pill">
+              <span class="pulse-dot"></span>
+              <span>Online Now: voice & dictation enabled</span>
+            </div>
+            <h1 class="hero-title">
+              Your Smart Pharmacy, <br>
+              <span class="text-gradient">Powered by Voice.</span>
+            </h1>
+            <p class="hero-subtitle">
+              Welcome to PharmaCare AI. Skip the search bars and standard scrolling. Click the floating AI Assistant on the bottom right or speak directly to check stock, look up side effects, verify dosages, and place orders instantly.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn btn-primary">Browse Catalog</a>
+              <button id="hero-speak-btn" class="btn btn-secondary">
+                <span>🎤</span> Try Voice Search
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="floating-hero-card glassmorphism">
+              <div class="hero-card-header flex justify-between items-center">
+                <h4>PharmaCare Chatbot Guide</h4>
+                <span class="ai-glow-status">Active Helper</span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+                You can ask questions directly by clicking these quick recommendation buttons:
+              </p>
+              <div class="hero-prompt-chip" data-prompt="Do you have Paracetamol 500mg?">
+                💬 Do you have Paracetamol 500mg?
+              </div>
+              <div class="hero-prompt-chip" data-prompt="What is the dosage for Ibuprofen?">
+                💬 What is the dosage for Ibuprofen?
+              </div>
+              <div class="hero-prompt-chip" data-prompt="Show me allergy medications.">
+                💬 Show me allergy medications.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section with Search & Grid -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Medications Catalog</h2>
+          <p class="section-desc">Search or filter through our catalog. Non-prescription drugs can be bought immediately. Prescription drugs (📄) require uploading a prescription during checkout.</p>
+        </div>
+
+        <!-- Filters and Search Bar row -->
+        <div class="controls-row">
+          <div class="search-wrapper">
+            <svg class="search-icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input type="text" id="catalog-search" class="search-input" placeholder="Search medications, ingredients...">
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="Pain Relief">Pain Relief</button>
+            <button class="filter-btn" data-category="Allergy">Allergy</button>
+            <button class="filter-btn" data-category="Wellness">Wellness</button>
+            <button class="filter-btn" data-category="Prescription">Prescription</button>
+          </div>
+        </div>
+
+        <!-- Core Products Grid -->
+        <div id="products-grid" class="grid grid-3 products-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Database Dashboard Section -->
+    <section id="database" class="database-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Active AI Knowledgebase</h2>
+          <p class="section-desc">Below is the raw catalog database that our AI Assistant currently consumes. Notice that the AI reads all details (dosage, precautions, stocks) instantly in real-time.</p>
+        </div>
+
+        <div class="db-viewer glassmorphism">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Requires Rx</th>
+                <th>Active Ingredient</th>
+              </tr>
+            </thead>
+            <tbody id="db-table-body">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hours and Location Section -->
+    <section id="contact" style="padding: 60px 0; border-top: 1px solid var(--border-light);">
+      <div class="container text-center">
+        <h2 class="section-title" style="margin-bottom: 24px;">Store Hours & Contact Information</h2>
+        <div class="grid grid-3" style="gap: 32px; text-align: left; max-width: 900px; margin: 0 auto;">
+          <div class="glassmorphism p-6" style="padding: 24px;">
+            <h4 style="color: var(--primary); margin-bottom: 12px;">🏪 Address</h4>
+            <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">PharmaCare Headquarters,<br>100 Health Avenue, Suite A,<br>San Francisco, CA 94103</p>
+          </div>
+          <div class="glassmorphism p-6" style="padding: 24px;">
+            <h4 style="color: var(--primary); margin-bottom: 12px;">🕒 Operating Hours</h4>
+            <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">Online Portal: <b>24/7</b><br>Physical Shop: 8 AM - 10 PM<br>Fast Delivery: 2-4 Hours</p>
+          </div>
+          <div class="glassmorphism p-6" style="padding: 24px;">
+            <h4 style="color: var(--primary); margin-bottom: 12px;">📞 Contact Support</h4>
+            <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">Toll Free: 1-800-PHARMA-AI<br>Email: support@pharmacare.ai<br>Direct Chat: Floating bubble</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sidebar Shopping Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="drawer-header flex justify-between items-center">
+      <h3>Shopping Cart</h3>
+      <button id="cart-close-btn" class="drawer-close" aria-label="Close Cart">✕</button>
+    </div>
+    
+    <!-- Item list body -->
+    <div id="cart-items-container" class="cart-items-container">
+      <!-- Generated via JS -->
+    </div>
+
+    <!-- Totals and Checkout -->
+    <div class="drawer-footer">
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div class="summary-line">
+        <span>Estimated Shipping</span>
+        <span id="cart-shipping">$0.00</span>
+      </div>
+      <div class="summary-line total">
+        <span>Grand Total</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <button id="checkout-btn" class="btn btn-accent btn-block" style="width: 100%; margin-top: 16px; justify-content: center; height: 48px;">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- Checkout Dialog Modal -->
+  <div id="checkout-modal-overlay" class="modal-overlay">
+    <div class="checkout-modal glassmorphism">
+      <div class="modal-header flex justify-between items-center">
+        <h3>Order Checkout Simulation</h3>
+        <button id="modal-close-btn" class="drawer-close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size: 14px; margin-bottom: 16px;">Review your items and proceed with payment simulation below.</p>
+        
+        <!-- Order Prescription Upload Alert -->
+        <div id="prescription-upload-section" style="display: none;">
+          <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+            <h5 style="color: var(--warning); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+              ⚠️ Prescription Required
+            </h5>
+            <p style="font-size: 12px; color: var(--text-secondary);">
+              Your order contains prescription-only medications. Please upload a valid medical prescription image to process.
+            </p>
+            <div id="prescription-box" class="prescription-box">
+              <span style="font-size: 32px; display: block; margin-bottom: 8px;">📄</span>
+              <span id="prescription-status-text" style="font-size: 12px; font-weight: 700; color: var(--primary);">Click to upload prescription photo</span>
+              <input type="file" id="prescription-file-input" style="display: none;" accept="image/*,application/pdf">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <h5 style="margin-bottom: 8px;">Shipping Method</h5>
+          <select class="search-input" style="padding-left: 16px; font-size: 13px;">
+            <option>Standard Express Delivery (2-4 hours) - Free</option>
+            <option>Priority Instant Drone Delivery (30 mins) - $9.99</option>
+          </select>
+        </div>
+
+        <button id="simulate-order-btn" class="btn btn-primary" style="width: 100%; justify-content: center; height: 46px;">
+          Submit Order Request
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING AI ASSISTANT WIDGET -->
+  <div class="ai-chat-widget">
+    <!-- Chat expand button FAB -->
+    <button id="chat-fab-btn" class="chat-fab" aria-label="Toggle AI Assistant Chat">
+      <div class="chat-fab-pulse"></div>
+      <svg class="fab-icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+      </svg>
+    </button>
+
+    <!-- Expands to this window card -->
+    <div id="chat-window-card" class="chat-window glassmorphism">
+      <div class="chat-header">
+        <div class="bot-info">
+          <div class="bot-avatar">🤖</div>
+          <div class="bot-status">
+            <h4>PharmaCare Voice AI</h4>
+            <div class="status-online">
+              <span class="pulse-dot"></span> Online
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-controls">
+          <!-- Language Selector -->
+          <select id="chat-lang-select" style="width: auto; height: 28px; padding: 0 4px; font-size: 11px; margin-right: 8px; border-radius: 6px; background: rgba(30, 41, 59, 0.9); border: 1px solid var(--border-light); color: var(--text-primary); cursor: pointer;">
+            <option value="hi-IN" selected>Hindi (हिंदी)</option>
+            <option value="en-US">English</option>
+          </select>
+          <!-- Text-to-speech speaker toggle -->
+          <button id="speaker-toggle-btn" class="control-btn active" title="Toggle Voice Output (Text-to-Speech)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+          <button id="chat-close-card-btn" class="control-btn" title="Minimize Chat">
+            <span style="font-size: 16px;">➖</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages list body -->
+      <div id="chat-messages" class="chat-messages">
+        <div class="msg-bubble bot">
+          नमस्ते! मैं फार्माकेयर वॉयस एआई हूं। आप मुझसे दवाओं, खुराक, साइड इफेक्ट्स या ऑर्डर करने की प्रक्रिया के बारे में सवाल पूछ सकते हैं। मुझे बोलने के लिए नीचे दिए गए माइक आइकन पर क्लिक करें!
+        </div>
+      </div>
+
+      <!-- Suggestions Quick Chips -->
+      <div class="chat-suggestions">
+        <span class="suggest-chip" data-query="Do you have Paracetamol?">Stock of Paracetamol?</span>
+        <span class="suggest-chip" data-query="What allergy meds do you have?">Allergy medicines?</span>
+        <span class="suggest-chip" data-query="What is the dosage of Ibuprofen?">Dosage for Ibuprofen?</span>
+        <span class="suggest-chip" data-query="How do I order prescription drugs?">How to order Rx?</span>
+      </div>
+
+      <!-- Input and buttons bar -->
+      <div class="chat-input-bar">
+        <input type="text" id="chat-user-input" class="chat-input" placeholder="Type a message or click Mic...">
+        
+        <!-- Speech to text voice recognition waveform -->
+        <div id="voice-waveform" class="waveform-container">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+
+        <!-- Mic Button -->
+        <button id="mic-toggle-btn" class="btn btn-secondary btn-icon" title="Speak (Speech-to-Text)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"></path>
+          </svg>
+        </button>
+
+        <button id="chat-send-btn" class="btn btn-primary btn-icon" title="Send Text Message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 PharmaCare AI. Built using native browser Web Speech API & CSS Glassmorphism. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="products.js"></script>
+  <script src="assistant.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
